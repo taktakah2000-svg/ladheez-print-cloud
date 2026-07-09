@@ -1,0 +1,14 @@
+{
+  "name": "ladheez-print-cloud",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node cloud-server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "cors": "^2.8.5",
+    "ws": "^8.16.0",
+    "axios": "^1.7.0"
+  }
+}
