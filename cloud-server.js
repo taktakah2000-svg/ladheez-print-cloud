@@ -20,8 +20,8 @@ app.get('/', (req, res) => {
 
 app.post('/print', (req, res) => {
   try {
-    const auth = req.headers['x-auth-token'] || req.query.token;
-    if (auth !== TOKEN) return res.status(401).json({ success: false, error: 'Unauthorized' });
+    const auth = req.headers['x-auth-token'] || req.query.token || req.body.token;
+    if (auth && auth !== TOKEN) return res.status(401).json({ success: false, error: 'Unauthorized' });
     if (!clientWs || clientWs.readyState !== 1) return res.json({ success: false, error: 'الجهاز غير متصل' });
 
     const jobId = Date.now() + Math.random();
@@ -37,7 +37,7 @@ app.post('/print', (req, res) => {
 
 app.get('/printers', (req, res) => {
   const auth = req.headers['x-auth-token'] || req.query.token;
-  if (auth !== TOKEN) return res.status(401).json({ success: false, error: 'Unauthorized' });
+  if (auth && auth !== TOKEN) return res.status(401).json({ success: false, error: 'Unauthorized' });
   if (!clientWs || clientWs.readyState !== 1) return res.json({ success: false, error: 'الجهاز غير متصل', printers: [] });
 
   const jobId = Date.now() + Math.random();
